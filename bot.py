@@ -97,8 +97,9 @@ def evaluate_and_learn(current_df, weights):
             updated_count += 1
 
             # --- Self-Learning: Weight Adjustment ---
-            reward = lr if is_correct else -lr
-            if row["rsi_signal"] != 0:
+          if row["rsi_signal"] != 0:
                 weights["rsi_weight"] = max(0.2, min(3.0, round(weights["rsi_weight"] + reward, 3)))
             if row["vol_signal"] != 0:
-                weights["volume_weight"] = max(0.2, min(3.0, round(weights["volume_weight"] +
+                weights["volume_weight"] = max(0.2, min(3.0, round(weights["volume_weight"] + reward, 3)))
+            if row["ema_signal"] != 0:
+                weights["ema_weight"] = max(0.2, min(3.0, round(weights["ema_weight"] + reward, 3)))
