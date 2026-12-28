@@ -1,0 +1,6 @@
+{
+  "rsi_weight": 1.0,
+  "ema_weight": 1.0,
+  "volume_weight": 1.0,
+  "learning_rate": 0.1
+}
